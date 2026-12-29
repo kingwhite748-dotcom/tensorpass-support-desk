@@ -1,0 +1,8 @@
+{
+  "name": "tensorpass-support-demo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "dev": "npm run build && node server.cjs", "build": "node build.cjs", "start": "node server.cjs" },
+  "dependencies": { "react": "^19.0.0", "react-dom": "^19.0.0", "@tensorpass/aiconnect": "0.1.30", "@tensorpass/aiconnect-react": "0.1.30", "@tensorpass/aiconnect-design": "0.1.30" },
+  "devDependencies": { "typescript": "^5.0.0", "webpack": "^5.0.0" }
+}

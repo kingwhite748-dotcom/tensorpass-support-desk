@@ -1,0 +1,113 @@
+.brand .mark {
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #187b70, #0d514b);
+  box-shadow: 0 3px 8px #124b4326;
+}
+.mark svg { width: 38px; height: 38px; }
+.check-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.check-heading span { color: var(--muted); font-size: 13px; font-weight: 600; }
+.check-progress { width: 100%; height: 7px; display: block; margin: 0 0 12px; border: 0; border-radius: 8px; overflow: hidden; background: #e1e9e5; accent-color: var(--accent); }
+.check-progress::-webkit-progress-bar { background: #e1e9e5; }
+.check-progress::-webkit-progress-value { background: var(--accent); border-radius: 8px; }
+.check-progress::-moz-progress-bar { background: var(--accent); }
+.checks .step-done span { color: #357267; text-decoration: line-through; text-decoration-thickness: 1px; }
+footer { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px 14px; text-align: center; margin-top: 28px; border-top: 1px solid var(--line); }
+footer span + span::before { content: '·'; margin-right: 14px; }
+@media (max-width: 480px) { footer { flex-direction: column; } footer span + span::before { content: none; } }
+.guide-suggestions, .guide-form > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.guide-suggestions button { border-color: var(--line); }
+.guide-form { margin-top: 18px; }
+.guide-form label { display: block; font-weight: 650; margin-bottom: 6px; }
+.guide-form input { flex: 1; min-width: 140px; border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; }
+.guide-message { background: #f0f5f3; border-radius: 10px; padding: 14px; margin-top: 12px; }
+.guide-message p { margin: 4px 0 10px; }
+.live-option { margin-top: 24px; border-top: 1px solid var(--line); }
+
+/* Keep the workspace identity visible while the case content scrolls. */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg);
+}
+
+/* Match the embedded chat to the workspace typography and dimensions. */
+.desk-chat .aic-inline {
+  --aic-inline-height: clamp(300px, 48vh, 420px);
+  --aic-ink: #172c30;
+  --aic-muted: #52666a;
+  --aic-surface: #ffffff;
+  --aic-ground: #f0f5f3;
+  --aic-border: #d5e0df;
+  --aic-accent: #12685e;
+  --aic-accent-ink: #ffffff;
+  --aic-radius: 14px;
+  --aic-focus: #12685e;
+  box-shadow: none;
+  color: var(--aic-ink);
+}
+.desk-chat .aic-inline .aic-head-title {
+  margin: 0;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.desk-chat .aic-inline .aic-intro {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-wrap: pretty;
+}
+.desk-chat .aic-inline .aic-empty { gap: 10px; padding-block: 0 8px; }
+.desk-chat .aic-inline .aic-answer { font-size: 15px; line-height: 1.5; }
+@media (max-width: 760px) {
+  .desk-chat .aic-inline { --aic-inline-height: clamp(300px, 52vh, 400px); }
+}
+
+/* Readable responses within the compact chat frame. */
+.desk-chat .aic-inline {
+  --aic-inline-height: clamp(380px, 65vh, 620px);
+}
+.desk-chat .aic-inline .aic-answer,
+.desk-chat .aic-inline .aic-answer :is(p, li) {
+  font-size: 18px;
+  line-height: 1.65;
+  color: #243b40;
+}
+.desk-chat .aic-inline .aic-question { font-size: 16px; line-height: 1.5; }
+.desk-chat .aic-inline .aic-field-input { font-size: 16px; }
+@media (max-width: 760px) {
+  .desk-chat .aic-inline { --aic-inline-height: clamp(360px, 60vh, 520px); }
+  .desk-chat .aic-inline .aic-answer,
+  .desk-chat .aic-inline .aic-answer :is(p, li) { font-size: 17px; }
+}
+
+.desk-chat-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.desk-chat-toolbar span { color: var(--muted); font-size: 14px; }
+.desk-chat-toolbar button { border-color: var(--line); min-height: 40px; padding: 7px 12px; font-size: 14px; }
+.desk-chat-expanded {
+  position: fixed; inset: 0; z-index: 1200;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(23,44,48,.48); padding: 16px;
+}
+.desk-chat-expanded .desk-chat-surface {
+  width: min(1080px, 100%); max-height: 100%;
+  padding: 16px; border-radius: 18px; background: var(--bg);
+  box-shadow: 0 16px 54px rgba(23,44,48,.22);
+}
+.desk-chat-expanded .aic-inline { --aic-inline-height: min(800px, calc(100dvh - 112px)); }
+.desk-chat-expanded .aic-inline .aic-answer,
+.desk-chat-expanded .aic-inline .aic-answer :is(p, li) { font-size: 19px; line-height: 1.7; }
+@media (max-width: 600px) {
+  .desk-chat-expanded { padding: 6px; }
+  .desk-chat-expanded .desk-chat-surface { padding: 8px; border-radius: 12px; }
+  .desk-chat-expanded .aic-inline { --aic-inline-height: calc(100dvh - 76px); }
+  .desk-chat-expanded .aic-inline .aic-answer,
+  .desk-chat-expanded .aic-inline .aic-answer :is(p, li) { font-size: 17px; }
+}
+
